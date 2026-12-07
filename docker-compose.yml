@@ -1,0 +1,22 @@
+services:
+  lab:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ai-agent-skills-engineering-lab
+    working_dir: /workspace
+    environment:
+      # Optional: set ANY provider key in .env to run live LLM evals (provider-agnostic):
+      # ANTHROPIC_API_KEY, OPENAI_API_KEY, GEMINI_API_KEY, or LLM_BASE_URL (Ollama/local).
+      # Without any key, the lab runs in reproducible offline-fixture mode (0 API cost).
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - LLM_BASE_URL=${LLM_BASE_URL:-}
+      - LLM_MODEL=${LLM_MODEL:-}
+    volumes:
+      - .:/workspace
+      - gradle-cache:/home/gradle/.gradle
+
+volumes:
+  gradle-cache:

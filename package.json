@@ -1,0 +1,14 @@
+{
+  "name": "ai-agent-skills-engineering",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Docker-first Java 21 + Spring Boot 3.5 + Node.js lab for Agent Skills engineering: agentskills.io spec, eval-driven testing, cross-model upgrades, and supply-chain security auditing.",
+  "scripts": {
+    "demo": "node scripts/demo.js",
+    "eval": "node scripts/skill-eval-runner.js",
+    "benchmark:models": "node scripts/cross-model-benchmark.js",
+    "audit:skills": "node scripts/skill-security-auditor.js",
+    "check:java": "node .agents/skills/spring-idempotency-review/scripts/check_idempotency_annotations.js"
+  }
+}
